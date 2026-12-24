@@ -1,0 +1,240 @@
+server:
+  port: ${PORT:3001}
+  address: 0.0.0.0
+  http2:
+    enabled: false
+
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    clients:
+      - MUSIC
+      - TV
+      - ANDROID_VR
+      - TVHTML5_SIMPLY
+      - WEB
+      - WEBEMBEDDED
+    remoteCipher:
+      url: "${REMOTE_CIPHER_URL:https://cipher.kikkia.dev}"
+      userAgent: "${REMOTE_CIPHER_USER_AGENT:lavalink-rootsunnylab}"
+    oauth:
+      enabled: true
+      refreshToken: "${YOUTUBE_OAUTH_REFRESH_TOKEN:}"
+      skipInitialization: true
+
+  lavasrc:
+    providers:
+      - "ytsearch:\"%ISRC%\""
+      - "ytmsearch:%QUERY%"
+      - "ytsearch:%QUERY%"
+    sources:
+      spotify: true
+      applemusic: true
+      deezer: false
+      yandexmusic: false
+      flowerytts: true
+      youtube: true
+      vkmusic: false
+      tidal: false
+      qobuz: false
+      ytdlp: true
+      jiosaavn: false
+    lyrics-sources:
+      spotify: false
+      deezer: false
+      youtube: true
+      yandexmusic: false
+      vkmusic: false
+      lrcLib: true
+    spotify:
+      clientId: "${SPOTIFY_CLIENT_ID:}"
+      clientSecret: "${SPOTIFY_CLIENT_SECRET:}"
+      customTokenEndpoint: "${SPOTIFY_TOKEN_ENDPOINT:https://spotifytokener.rootsunnylab.cv/api/token}"
+      countryCode: "IN"
+      playlistLoadLimit: 3
+      albumLoadLimit: 3
+      resolveArtistsInSearch: true
+      localFiles: false
+      preferPartnerApi: true
+    applemusic:
+      countryCode: "IN"
+      playlistLoadLimit: 2
+      albumLoadLimit: 2
+    # Uncomment and add credentials to enable Deezer & Yandex Music:
+    # deezer:
+    #   masterDecryptionKey: ""
+    #   arl: ""
+    #   formats: ["FLAC", "MP3_320", "MP3_256", "MP3_128", "MP3_64", "AAC_64"]
+    # yandexmusic:
+    #   accessToken: ""
+    #   playlistLoadLimit: 1
+    #   albumLoadLimit: 1
+    #   artistLoadLimit: 1
+    flowerytts:
+      voice: "Swara"
+      translate: false
+      silence: 0
+      speed: 1.0
+      audioFormat: "mp3"
+    youtube:
+      countryCode: "IN"
+      language: "en"
+    ytdlp:
+      path: "${YTDLP_PATH:/home/container/bin/yt-dlp}"
+      searchLimit: 10
+      mixPlaylistLoadLimit: 25
+      playlistLoadLimit: 100
+
+  lavalyrics:
+    sources:
+      - lrcLib
+      - youtube
+
+  lyrics:
+    countryCode: "IN"
+    geniusApiKey: "${GENIUS_API_KEY:}"
+
+  dunctebot:
+    ttsLanguage: "en-IN"
+    sources:
+      getyarn: true
+      clypit: true
+      tts: true
+      pornhub: false
+      reddit: true
+      ocremix: true
+      tiktok: false
+      mixcloud: true
+      soundgasm: true
+      pixeldrain: true
+      elgato: true
+
+  xm:
+    ampFactor: 1
+    interpolation: 1
+
+  lavabili:
+    enabled: true
+    allowSearch: true
+    allowLyrics: true
+    playlistPageCount: 3
+    auth:
+      enabled: false
+
+mixer:
+  crossfadeEnabled: true
+  crossfadeMs: 5000
+  crossfadeCurve: EQUAL_POWER
+  crossfadeMode: SIMPLE
+  fadeInMs: 300
+  handoffBridgeMs: 1500
+  duckLevel: 0.2
+  duckFadeMs: 300
+  maxParallelOverlays: 4
+  normalizationEnabled: false
+  targetLufs: -14.0
+  silenceSkipEnabled: false
+  silenceThresholdDb: -60.0
+  silenceMinSoundMs: 120
+  silenceHeadScanMs: 15000
+  silenceTailScanMs: 15000
+  tailConfirmMs: 1000
+  bpmScanMs: 30000
+  maxTempoChange: 0.08
+  beatmatchMinConfidence: 0.30
+  keyDetectionEnabled: false
+  keyScanMs: 30000
+  analysisThreads: 2
+
+lavalink:
+  plugins:
+    - dependency: "dev.lavalink.youtube:youtube-plugin:e41dd95f8bd134b51e75080fb28cc805fecb431a"
+      snapshot: true
+    - dependency: "com.github.topi314.lavasrc:lavasrc-plugin:4.8.3"
+      snapshot: false
+    - dependency: "com.github.topi314.lavasearch:lavasearch-plugin:1.0.0"
+      snapshot: false
+    - dependency: "com.github.topi314.lavalyrics:lavalyrics-plugin:1.1.0"
+      snapshot: false
+    - dependency: "me.duncte123.java-lyrics-plugin:lavalyrics:1.6.6"
+      snapshot: false
+    - dependency: "com.github.topi314.sponsorblock:sponsorblock-plugin:3.0.1"
+      snapshot: false
+    - dependency: "com.dunctebot:skybot-lavalink-plugin:1.7.2"
+      snapshot: false
+    - dependency: "com.github.Devoxin:LavaDSPX-Plugin:0.0.5"
+      repository: "https://jitpack.io"
+    - dependency: "net.esmbot:lava-xm-plugin:0.2.8"
+      repository: "https://repo.projectlounge.pw/maven/releases"
+  pluginsDir: "./plugins"
+  server:
+    password: "${LAVALINK_PASSWORD:rootsunnylab}"
+    sources:
+      youtube: false
+      bandcamp: true
+      soundcloud: true
+      twitch: true
+      vimeo: true
+      nico: true
+      http: true
+      local: false
+    filters:
+      volume: true
+      equalizer: true
+      karaoke: true
+      timescale: true
+      tremolo: true
+      vibrato: true
+      distortion: true
+      rotation: true
+      channelMix: true
+      lowPass: true
+    nonAllocatingFrameBuffer: true
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    opusEncodingQuality: 8
+    resamplingQuality: LOW
+    trackStuckThresholdMs: 10000
+    useSeekGhosting: true
+    youtubePlaylistLoadLimit: 3
+    playerUpdateInterval: 5
+    youtubeSearchEnabled: true
+    soundcloudSearchEnabled: true
+    soundcloudFilterOutPreviewTracks: true
+    gc-warnings: true
+    timeouts:
+      connectTimeoutMs: 3000
+      connectionRequestTimeoutMs: 3000
+      socketTimeoutMs: 25000
+
+metrics:
+  prometheus:
+    enabled: true
+    endpoint: /metrics
+
+sentry:
+  dsn: "${SENTRY_DSN:}"
+  environment: ""
+
+logging:
+  file:
+    path: ./logs/
+  level:
+    root: INFO
+    lavalink: INFO
+    dev.lavalink.youtube.http.YoutubeOauth2Handler: INFO
+  request:
+    enabled: false
+    includeClientInfo: false
+    includeHeaders: false
+    includeQueryString: false
+    includePayload: false
+    maxPayloadLength: 10000
+    beforeRequest: false
+  logback:
+    rollingpolicy:
+      max-file-size: 25MB
+      max-history: 3
