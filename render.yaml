@@ -9,26 +9,34 @@ services:
     healthCheckPath: /version
     autoDeploy: true
     envVars:
+      # ---- JVM sizing: all of the 512 MB free instance goes to Lavalink ----
+      # heap 420m + metaspace cap 96m + direct 32m; metaspace/direct are caps,
+      # not reservations, so RSS lands inside 512 MB with the rest available
+      # for audio/REST buffers. Serial GC + TieredStopAtLevel=1 = fastest boot.
       - key: JAVA_MAX_MEM
-        value: 380m
+        value: 420m
       - key: JAVA_MIN_MEM
-        value: 96m
+        value: 160m
       - key: JAVA_METASPACE
-        value: 128m
-      - key: JAVA_DIRECT_MEM
         value: 96m
+      - key: JAVA_DIRECT_MEM
+        value: 32m
+      - key: JAVA_OPTS_EXTRA
+        value: -XX:+PerfDisableSharedMem -XX:CICompilerCount=1 -Xshare:auto
+      # ---- paths / endpoints ----------------------------------------------
       - key: YTDLP_PATH
         value: /home/container/bin/yt-dlp
-      - key: LAVALINK_PASSWORD
-        sync: false
-      - key: YOUTUBE_OAUTH_REFRESH_TOKEN
-        sync: false
       - key: REMOTE_CIPHER_URL
         value: https://cipher.kikkia.dev
       - key: REMOTE_CIPHER_USER_AGENT
         value: lavalink-rootsunnylab
       - key: SPOTIFY_TOKEN_ENDPOINT
         value: https://spotifytokener.rootsunnylab.cv/api/token
+      # ---- secrets (values set in the dashboard / API, never in git) ------
+      - key: LAVALINK_PASSWORD
+        sync: false
+      - key: YOUTUBE_OAUTH_REFRESH_TOKEN
+        sync: false
       - key: SPOTIFY_CLIENT_ID
         sync: false
       - key: SPOTIFY_CLIENT_SECRET
